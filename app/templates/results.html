@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ query }} · The Stacks{% endblock %}
+{% block content %}
+<header class="masthead">
+    <h1 class="wordmark"><a href="{{ url_for('index') }}">The <em>Stacks</em></a></h1>
+    {% include "_form.html" %}
+</header>
+
+{% if answer %}
+    <section class="note" aria-label="Generated answer">
+        <p class="eyebrow">Written from the top results</p>
+        <p>
+            {%- for segment in answer.segments -%}
+                {{ segment.text }}
+                {%- for citation in segment.citations -%}
+                    <span class="cite" title="{{ citation.quote }}">{{ citation.title }}</span>
+                {%- endfor -%}
+            {%- endfor -%}
+        </p>
+    </section>
+{% elif answer_error %}
+    <p class="warning">The answer could not be generated ({{ answer_error }}). The search results are below.</p>
+{% endif %}
+
+{% if results %}
+    <p class="tally"><b>{{ results|length }}</b> result{{ '' if results|length == 1 else 's' }} · method <b>{{ mode }}</b> · {{ elapsed_ms }} ms</p>
+    <ol class="entries">
+        {% for result in results %}
+            <li class="entry" style="--i: {{ loop.index0 }}">
+                <div class="entry__rank" aria-hidden="true">{{ loop.index }}</div>
+                {% if result.cover %}
+                    <img class="cover" src="{{ url_for('serve_cover', filename=result.cover) }}" alt="Cover of {{ result.title }}">
+                {% else %}
+                    <div class="cover cover--cloth" style="--hue: {{ result.hue }}" aria-hidden="true">
+                        <b>{{ result.title }}</b>
+                        {% if result.author %}<i>{{ result.author }}</i>{% endif %}
+                    </div>
+                {% endif %}
+                <div>
+                    <h2 class="entry__title">{{ result.title }}</h2>
+                    {% if result.author %}<p class="entry__author">{{ result.author }}</p>{% endif %}
+                    <div class="score">
+                        <div class="score__bar"><span style="--w: {{ result.bar }}%"></span></div>
+                        score {{ result.score }}
+                    </div>
+                    <p class="entry__snippet">{{ result.snippet }}</p>
+                </div>
+            </li>
+        {% endfor %}
+    </ol>
+{% else %}
+    <p class="empty">No summary shares a word with “{{ query }}”. Try <code>dense</code>, which matches on meaning instead of words.</p>
+{% endif %}
+{% endblock %}

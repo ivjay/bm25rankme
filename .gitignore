@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.env
+
+# downloaded datasets and cached embeddings
+.cache/
+data/cmu_books/

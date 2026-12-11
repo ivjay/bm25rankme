@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bookir"
+version = "0.2.0"
+description = "From-scratch BM25, dense, hybrid and reranked retrieval, evaluated on BEIR, with a book search demo"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "nltk>=3.9",
+    "numpy>=1.26",
+    "flask>=3.0",
+    "ir-datasets>=0.5.9",
+    "sentence-transformers>=3.0",
+]
+
+[project.optional-dependencies]
+rag = ["anthropic>=0.40"]
+dev = ["pytest>=8", "ranx>=0.3.20"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

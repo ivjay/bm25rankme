@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="masthead masthead--home">
+    <p class="eyebrow">A retrieval experiment · {{ "{:,}".format(corpus_size) }} books</p>
+    <h1 class="wordmark">The <em>Stacks</em></h1>
+    <p class="lede">Describe a book the way you remember it. Then switch the method and watch the shelf rearrange.</p>
+</header>
+
+{% include "_form.html" %}
+
+<p class="tries">Try:
+    {% for example in examples %}
+        <a href="{{ url_for('search', q=example, mode='hybrid') }}">{{ example }}</a>
+    {% endfor %}
+</p>
+
+<ul class="legend">
+    <li><b>bm25</b>Matches the words you typed, weighted by how rare they are.</li>
+    <li><b>dense</b>Matches meaning with an embedding model. No shared words needed.</li>
+    <li><b>hybrid</b>Fuses both rankings. The best scorer in this project's benchmarks.</li>
+    <li><b>hybrid+rerank</b>Rereads the top 50 with a cross-encoder. Slow.</li>
+</ul>
+{% endblock %}
