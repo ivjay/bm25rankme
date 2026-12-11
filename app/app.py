@@ -6,6 +6,8 @@ Search works offline. With Anthropic credentials and the ``rag`` extra installed
 ticking "answer" adds a cited answer generated from the top results.
 """
 
+import json
+import math
 import os
 import re
 import threading
@@ -16,13 +18,16 @@ from pathlib import Path
 from flask import Flask, render_template, request, send_from_directory
 from markupsafe import Markup, escape
 
-from bookir import rag
-from bookir.datasets import load_demo_corpus
+from bookir import rag, usage
+from bookir.datasets import REPO_ROOT, load_demo_corpus
 from bookir.pipeline import PIPELINES, PipelineFactory
 from bookir.text import preprocess, stem, stopword_set
 
 APP_DIR = Path(__file__).resolve().parent
 COVERS_DIR = APP_DIR / "covers"
+RESULTS_DIR = REPO_ROOT / "results"
+SEARCH_LOG = APP_DIR / "instance" / "searches.jsonl"  # local only, not committed
+EXPLAIN_DEPTH = 100
 SNIPPET_CHARS = 280
 WORD = re.compile(r"\w+")
 
@@ -63,6 +68,33 @@ def bar_widths(scores: list[float]) -> list[int]:
     if high == low:
         return [100] * len(scores)
     return [round(12 + 88 * (s - low) / (high - low)) for s in scores]
+
+
+def rank_label(rank: int | None) -> str:
+    return f"#{rank}" if rank else f"outside top {EXPLAIN_DEPTH}"
+
+
+def explanations(query: str, doc_ids: list[str]) -> dict[str, dict]:
+    """Why each result is where it is: its rank in the lexical and dense lists that the
+    hybrid fuses, its cosine similarity, and how much each query term adds to its BM25 score."""
+    if not doc_ids:
+        return {}
+    bm25, dense = factory.get("bm25"), factory.get("dense")
+    bm25_rank = {d: r for r, (d, _) in enumerate(bm25.search(query, EXPLAIN_DEPTH), start=1)}
+    dense_rank = {d: r for r, (d, _) in enumerate(dense.search(query, EXPLAIN_DEPTH), start=1)}
+    cosines = dense.similarities(query, doc_ids)
+    out = {}
+    for doc_id, cosine in zip(doc_ids, cosines):
+        terms = bm25.explain(query, doc_id)
+        largest = terms[0][1] if terms else 1.0
+        out[doc_id] = {
+            "bm25_rank": rank_label(bm25_rank.get(doc_id)),
+            "dense_rank": rank_label(dense_rank.get(doc_id)),
+            "cosine": f"{cosine:.3f}",
+            "bm25_score": f"{sum(v for _, v in terms):.2f}",
+            "terms": [{"term": t, "value": f"{v:.2f}", "bar": round(100 * v / largest)} for t, v in terms],
+        }
+    return out
 
 
 def query_stems(query: str) -> set[str]:
@@ -140,7 +172,12 @@ def search():
     start = time.perf_counter()
     hits = factory.get(mode).search(query, 10)
     elapsed_ms = round((time.perf_counter() - start) * 1000)
+    usage.record(
+        SEARCH_LOG, query, mode, (time.perf_counter() - start) * 1000, len(hits),
+        split_title(hits[0][0])[0] if hits else "",
+    )
     widths = bar_widths([score for _, score in hits])
+    why = explanations(query, [doc_id for doc_id, _ in hits])
     results = []
     for (doc_id, score), width in zip(hits, widths):
         title, author = split_title(doc_id)
@@ -153,6 +190,7 @@ def search():
                 "snippet": snippet(texts[doc_id], query),
                 "cover": covers.get(doc_id),
                 "hue": zlib.crc32(doc_id.encode()) % 360,
+                "why": why[doc_id],
             }
         )
 
@@ -166,6 +204,57 @@ def search():
     return render_template(
         "results.html", results=results, answer=answer, answer_error=answer_error, elapsed_ms=elapsed_ms, **context
     )
+
+
+def benchmark_tables() -> list[dict]:
+    """The committed evaluation results, one table per dataset."""
+    tables = []
+    for path in sorted(RESULTS_DIR.glob("*.json")):
+        if path.stem.endswith(("_per_query", "_ablations")):
+            continue
+        data = json.loads(path.read_text(encoding="utf-8"))
+        best = max(row["nDCG@10"] for row in data["results"])
+        slowest = max(row["ms_per_query"] for row in data["results"])
+        for row in data["results"]:
+            row["best"] = row["nDCG@10"] == best
+            row["bar"] = round(100 * row["nDCG@10"] / best)
+            # Latency spans three orders of magnitude, so its bar is on a log scale.
+            row["latency_bar"] = round(100 * (1 + _log10(row["ms_per_query"])) / (1 + _log10(slowest)))
+        tables.append(data)
+    return tables
+
+
+def _log10(value: float) -> float:
+    return math.log10(max(value, 0.1))
+
+
+@app.route("/analytics")
+def analytics():
+    summary = usage.summarise(usage.read(SEARCH_LOG))
+    busiest = max((m["searches"] for m in summary["modes"]), default=1)
+    for m in summary["modes"]:
+        m["bar"] = round(100 * m["searches"] / busiest)
+    most = summary["top_queries"][0][1] if summary["top_queries"] else 1
+    figures = [
+        (name, caption)
+        for name, caption in (
+            ("per_query.png", "Queries improved and harmed by each added stage"),
+            ("tradeoff.png", "Accuracy against latency"),
+            ("breakdown.png", "Scores by term overlap and query length"),
+            ("ablations.png", "Fusion weight and rerank depth"),
+            ("bm25_grid.png", "BM25 parameter grid"),
+        )
+        if (RESULTS_DIR / "figures" / name).exists()
+    ]
+    return render_template(
+        "analytics.html", summary=summary, most=most, tables=benchmark_tables(), figures=figures,
+        corpus_size=len(corpus),
+    )
+
+
+@app.route("/figures/<path:filename>")
+def serve_figure(filename):
+    return send_from_directory(RESULTS_DIR / "figures", filename)
 
 
 @app.route("/covers/<path:filename>")

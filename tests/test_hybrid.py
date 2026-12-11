@@ -33,3 +33,11 @@ def test_hybrid_retriever_fuses_and_truncates():
     results = hybrid.search("anything", k=2)
     assert len(results) == 2
     assert {doc_id for doc_id, _ in results} <= {"a", "b", "c"}
+
+
+def test_weights_shift_the_fusion():
+    lexical, dense = ["a", "b"], ["b", "a"]
+    assert reciprocal_rank_fusion([lexical, dense], weights=[1.0, 0.0])[0][0] == "a"
+    assert reciprocal_rank_fusion([lexical, dense], weights=[0.0, 1.0])[0][0] == "b"
+    with pytest.raises(ValueError):
+        reciprocal_rank_fusion([lexical, dense], weights=[1.0])

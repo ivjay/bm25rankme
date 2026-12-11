@@ -9,3 +9,6 @@ venv/
 # downloaded datasets and cached embeddings
 .cache/
 data/cmu_books/
+
+# local search log of the demo app
+app/instance/

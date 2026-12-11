@@ -44,6 +44,25 @@
                         score {{ result.score }}
                     </div>
                     <p class="entry__snippet">{{ result.snippet }}</p>
+                    <details class="why">
+                        <summary>Why this result</summary>
+                        <dl class="why__ranks">
+                            <div><dt>BM25 rank</dt><dd>{{ result.why.bm25_rank }}</dd></div>
+                            <div><dt>Dense rank</dt><dd>{{ result.why.dense_rank }}</dd></div>
+                            <div><dt>Cosine</dt><dd>{{ result.why.cosine }}</dd></div>
+                            <div><dt>BM25 score</dt><dd>{{ result.why.bm25_score }}</dd></div>
+                        </dl>
+                        {% if result.why.terms %}
+                            <table class="why__terms">
+                                <caption>BM25 score by query term (stemmed)</caption>
+                                {% for term in result.why.terms %}
+                                    <tr><th scope="row">{{ term.term }}</th><td><span style="--w: {{ term.bar }}%"></span></td><td>{{ term.value }}</td></tr>
+                                {% endfor %}
+                            </table>
+                        {% else %}
+                            <p class="why__none">No query word appears in this summary. It was found by meaning alone.</p>
+                        {% endif %}
+                    </details>
                 </div>
             </li>
         {% endfor %}

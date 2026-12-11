@@ -1,0 +1,331 @@
+{
+ "dataset": "scifact",
+ "rrf_k": [
+  {
+   "k": 1,
+   "nDCG@10": 0.7304695199638093
+  },
+  {
+   "k": 10,
+   "nDCG@10": 0.7290054883428143
+  },
+  {
+   "k": 30,
+   "nDCG@10": 0.7248993060051275
+  },
+  {
+   "k": 60,
+   "nDCG@10": 0.7228379295751202
+  },
+  {
+   "k": 100,
+   "nDCG@10": 0.7240003363631174
+  },
+  {
+   "k": 300,
+   "nDCG@10": 0.7228835256379821
+  }
+ ],
+ "bm25_weight": [
+  {
+   "weight": 0.0,
+   "nDCG@10": 0.7127069247605036
+  },
+  {
+   "weight": 0.1,
+   "nDCG@10": 0.7231218633250364
+  },
+  {
+   "weight": 0.2,
+   "nDCG@10": 0.7266480454531258
+  },
+  {
+   "weight": 0.3,
+   "nDCG@10": 0.7283633823338156
+  },
+  {
+   "weight": 0.4,
+   "nDCG@10": 0.7253671109107981
+  },
+  {
+   "weight": 0.5,
+   "nDCG@10": 0.7228379295751202
+  },
+  {
+   "weight": 0.6,
+   "nDCG@10": 0.725680599336996
+  },
+  {
+   "weight": 0.7,
+   "nDCG@10": 0.7176892664233726
+  },
+  {
+   "weight": 0.8,
+   "nDCG@10": 0.7130522478803877
+  },
+  {
+   "weight": 0.9,
+   "nDCG@10": 0.6975092092029028
+  },
+  {
+   "weight": 1.0,
+   "nDCG@10": 0.6739724023432443
+  }
+ ],
+ "rerank_depth": [
+  {
+   "depth": 0,
+   "nDCG@10": 0.7228379295751202
+  },
+  {
+   "depth": 5,
+   "nDCG@10": 0.7159195563897182
+  },
+  {
+   "depth": 10,
+   "nDCG@10": 0.712823896236784
+  },
+  {
+   "depth": 20,
+   "nDCG@10": 0.7038284446002774
+  },
+  {
+   "depth": 30,
+   "nDCG@10": 0.7012675012399014
+  },
+  {
+   "depth": 50,
+   "nDCG@10": 0.6943086177853456
+  }
+ ],
+ "by_query_length": [
+  {
+   "bucket": "short (up to 5 terms)",
+   "queries": 43,
+   "bm25": 0.7243584860272378,
+   "dense": 0.6878840076123113,
+   "hybrid": 0.7592753445155775,
+   "hybrid+rerank": 0.6441083631090067
+  },
+  {
+   "bucket": "medium (6-10)",
+   "queries": 171,
+   "bm25": 0.6673979906911934,
+   "dense": 0.6935257793903736,
+   "hybrid": 0.7024721176524971,
+   "hybrid+rerank": 0.6800464949915492
+  },
+  {
+   "bucket": "long (11+)",
+   "queries": 86,
+   "bm25": 0.6618517371582324,
+   "dense": 0.7632576375007882,
+   "hybrid": 0.7451140341835956,
+   "hybrid+rerank": 0.7477671520739707
+  }
+ ],
+ "by_term_overlap": [
+  {
+   "bucket": "under half",
+   "queries": 99,
+   "bm25": 0.33058458556208253,
+   "dense": 0.43039520791304364,
+   "hybrid": 0.4080808251655421,
+   "hybrid+rerank": 0.3837310400084621
+  },
+  {
+   "bucket": "half to most",
+   "queries": 177,
+   "bm25": 0.8254967006799455,
+   "dense": 0.8406296655723584,
+   "hybrid": 0.8673101853044312,
+   "hybrid+rerank": 0.8336691959636123
+  },
+  {
+   "bucket": "every term",
+   "queries": 24,
+   "bm25": 0.9729554463323655,
+   "dense": 0.9338125432688461,
+   "hybrid": 0.9557280992609618,
+   "hybrid+rerank": 0.9476568620502738
+  }
+ ],
+ "missed_by_all": [
+  {
+   "query": "0-dimensional biomaterials show inductive properties.",
+   "term_overlap": 0.0,
+   "relevant": [
+    "New opportunities: the use of nanotechnologies to manipulate and track stem cells."
+   ],
+   "retrieved_first": "Epithelial and mesenchymal subpopulations within normal basal breast cell lines exhibit distinct stem cell/progenitor properties."
+  },
+  {
+   "query": "5% of perinatal mortality is due to low birth weight.",
+   "term_overlap": 0.43,
+   "relevant": [
+    "Estimates of global prevalence of childhood underweight in 1990 and 2015."
+   ],
+   "retrieved_first": "Perinatal mortality in rural China: retrospective cohort study."
+  },
+  {
+   "query": "Aspirin inhibits the production of PGE2.",
+   "term_overlap": 0.5,
+   "relevant": [
+    "Cyclooxygenase-Dependent Tumor Growth through Evasion of Immunity"
+   ],
+   "retrieved_first": "The modulation of human natural killer cell activity by prostaglandins."
+  },
+  {
+   "query": "DMRT1 is a sex-determining gene that is epigenetically regulated by the MHM region.",
+   "term_overlap": 0.38,
+   "relevant": [
+    "Somatic sex identity is cell-autonomous in the chicken"
+   ],
+   "retrieved_first": "Transcripts of the MHM region on the chicken Z chromosome accumulate as non-coding RNA in the nucleus of female cells adjacent to the DMRT1 locus"
+  },
+  {
+   "query": "Flexible molecules experience greater steric hindrance in the tumor microenviroment than rigid molecules.",
+   "term_overlap": 0.11,
+   "relevant": [
+    "Quantum dots spectrally distinguish multiple species within the tumor milieu in vivo"
+   ],
+   "retrieved_first": "Microenvironment rigidity modulates responses to the HER2 receptor tyrosine kinase inhibitor lapatinib via YAP and TAZ transcription factors."
+  },
+  {
+   "query": "FoxO3a activation in neuronal death is mediated by reactive oxygen species (ROS).",
+   "term_overlap": 0.22,
+   "relevant": [
+    "Stress-dependent regulation of FOXO transcription factors by the SIRT1 deacetylase."
+   ],
+   "retrieved_first": "Monitoring starvation-induced reactive oxygen species formation."
+  },
+  {
+   "query": "Functional consequences of genomic alterations due to Myelodysplastic syndrome (MDS) are poorly understood due to the lack of an animal model.",
+   "term_overlap": 0.15,
+   "relevant": [
+    "Establishment of human iPSC-based models for the study and targeting of glioma initiating cells"
+   ],
+   "retrieved_first": "Landscape of genetic lesions in 944 patients with myelodysplastic syndromes"
+  },
+  {
+   "query": "Healthcare delivery efficiency in crowded delivery centers is impaired by improving structural, logistical, and interpersonal elements.",
+   "term_overlap": 0.18,
+   "relevant": [
+    "The HIV Treatment Gap: Estimates of the Financial Resources Needed versus Available for Scale-Up of Antiretroviral Therapy in 97 Countries from 2015 to 2020"
+   ],
+   "retrieved_first": "To err is human. Building a safer health system"
+  },
+  {
+   "query": "Hematopoietic Stem Cell purification reaches purity rate of up to 50%.",
+   "term_overlap": 0.38,
+   "relevant": [
+    "Combined Single-Cell Functional and Gene Expression Analysis Resolves Heterogeneity within Stem Cell Populations"
+   ],
+   "retrieved_first": "Purification and characterization of mouse hematopoietic stem cells."
+  },
+  {
+   "query": "Immune responses result in the development of inflammatory Th17 cells and anti-inflammatory iTregs.",
+   "term_overlap": 0.56,
+   "relevant": [
+    "Compromised intestinal epithelial barrier induces adaptive immune compensation that protects from colitis."
+   ],
+   "retrieved_first": "Differentiation of effector CD4 T cell populations (*)."
+  },
+  {
+   "query": "Low expression of miR7a exerts a biological function in testis.",
+   "term_overlap": 0.14,
+   "relevant": [
+    "Assessing the ceRNA hypothesis with quantitative measurements of miRNA and target abundance."
+   ],
+   "retrieved_first": "A coding-independent function of gene and pseudogene mRNAs regulates tumour biology"
+  },
+  {
+   "query": "NF2 (Merlin) prevents phosphorylation and subsequent cytoplasmic sequestration of YAP in Drosophila.",
+   "term_overlap": 0.11,
+   "relevant": [
+    "A genetic screen identifies an LKB1\u2013MARK signalling axis controlling the Hippo\u2013YAP pathway"
+   ],
+   "retrieved_first": "Myosin Light Chain\u2013activating Phosphorylation Sites Are Required for Oogenesis in Drosophila "
+  },
+  {
+   "query": "NOX2-independent pathways can generate peroxynitrite by reacting with nitrogen intermediates.",
+   "term_overlap": 0.12,
+   "relevant": [
+    "Altered recognition of antigen is a mechanism of CD8+ T cell tolerance in cancer"
+   ],
+   "retrieved_first": "Nitric oxide synthase generates superoxide and nitric oxide in arginine-depleted cells leading to peroxynitrite-mediated cellular injury."
+  },
+  {
+   "query": "Primary pro-inflammatory cytokines induce secondary pro- and anti-inflammatory mediators.",
+   "term_overlap": 0.25,
+   "relevant": [
+    "Inter-individual variability and genetic influences on cytokine responses to bacteria and fungi"
+   ],
+   "retrieved_first": "Pro-resolving lipid mediators are leads for resolution physiology"
+  },
+  {
+   "query": "Suboptimal nutrition is not predictive of chronic disease",
+   "term_overlap": 0.2,
+   "relevant": [
+    "Global, regional, and national comparative risk assessment of 79 behavioural, environmental and occupational, and metabolic risks or clusters of risks, 1990\u20132015: a systematic analysis for the Global Burden of Disease Study 2015"
+   ],
+   "retrieved_first": "Strategies for optimizing maternal nutrition to promote infant development"
+  },
+  {
+   "query": "The PPR MDA5 has two N-terminal CARD domains.",
+   "term_overlap": 0.14,
+   "relevant": [
+    "Immune signaling by RIG-I-like receptors."
+   ],
+   "retrieved_first": "MDA5 and PTPN2, two candidate genes for type 1 diabetes, modify pancreatic \u03b2-cell responses to the viral by-product double-stranded RNA"
+  },
+  {
+   "query": "The amount of publicly available DNA data doubles every 10 years.",
+   "term_overlap": 0.22,
+   "relevant": [
+    "The EMBL nucleotide sequence database."
+   ],
+   "retrieved_first": "Genome downsizing in polyploid plants"
+  },
+  {
+   "query": "The benefits of colchicine were achieved with effective widespread use of secondary prevention strategies such as high-dose statins.",
+   "term_overlap": 0.17,
+   "relevant": [
+    "Comparative determinants of 4-year cardiovascular event rates in stable outpatients at risk of or with atherothrombosis."
+   ],
+   "retrieved_first": "Statins in the primary prevention of cardiovascular disease"
+  },
+  {
+   "query": "The deregulated and prolonged activation of monocytes has deleterious effects in inflammatory diseases.",
+   "term_overlap": 0.12,
+   "relevant": [
+    "Myeloid-specific Kr\u00fcppel-like factor 2 inactivation increases macrophage and neutrophil adhesion and promotes atherosclerosis."
+   ],
+   "retrieved_first": "CCR2 and CXCR4 regulate peripheral blood monocyte pharmacodynamics and link to efficacy in experimental autoimmune encephalomyelitis"
+  },
+  {
+   "query": "The loss of the TET protein functions may have dire biological consequences, such as myeloid cancers.",
+   "term_overlap": 0.2,
+   "relevant": [
+    "Tet1 and Tet2 regulate 5-hydroxymethylcytosine production and cell lineage specification in mouse embryonic stem cells."
+   ],
+   "retrieved_first": "The Ten-Eleven Translocation-2 (TET2) gene in hematopoiesis and hematopoietic diseases"
+  },
+  {
+   "query": "Transferred UCB T cells acquire a memory-like phenotype in recipients.",
+   "term_overlap": 0.25,
+   "relevant": [
+    "Quantitative assessment of T-cell repertoire recovery after hematopoietic stem cell transplantation"
+   ],
+   "retrieved_first": "Immune reconstitution after cord blood transplantation: peculiarities, clinical implications and management strategies."
+  },
+  {
+   "query": "Tumor necrosis factor alpha (TNF-\u03b1) and interleukin-1 (IL-1) are pro-inflammatory cytokines that inhibit IL-6 and IL-10.",
+   "term_overlap": 0.27,
+   "relevant": [
+    "Inter-individual variability and genetic influences on cytokine responses to bacteria and fungi"
+   ],
+   "retrieved_first": "Impact of TNF-alpha and IL-6 levels on development of cachexia in newly diagnosed NSCLC patients."
+  }
+ ]
+}

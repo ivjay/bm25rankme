@@ -230,3 +230,47 @@ mark { background: linear-gradient(to top, var(--highlight) 0 62%, transparent 6
     .entry { animation: none; }
     .cover, .search__row { transition: none; }
 }
+
+/* ---------- why this result ---------- */
+.why { margin-top: .8rem; font-family: var(--mono); font-size: .74rem; color: var(--ink-soft); }
+.why summary { cursor: pointer; letter-spacing: .08em; text-transform: uppercase; font-size: .68rem; color: var(--accent); width: fit-content; }
+.why summary:hover { color: var(--accent-deep); }
+.why[open] { background: var(--card); border: 1px solid var(--rule); padding: .7rem .9rem .8rem; }
+.why__ranks { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin: .7rem 0 0; }
+.why__ranks dt { font-size: .64rem; letter-spacing: .08em; text-transform: uppercase; }
+.why__ranks dd { margin: 0; color: var(--ink); font-size: .9rem; }
+.why__terms { margin-top: .8rem; border-collapse: collapse; width: 100%; max-width: 26rem; }
+.why__terms caption { text-align: left; font-size: .64rem; letter-spacing: .08em; text-transform: uppercase; padding-bottom: .3rem; }
+.why__terms th { text-align: left; font-weight: 400; color: var(--ink); padding: .12rem .8rem .12rem 0; white-space: nowrap; width: 1%; }
+.why__terms td { padding: .12rem 0; }
+.why__terms td:last-child { text-align: right; padding-left: .8rem; width: 1%; color: var(--ink); }
+.why__terms span, .meter span { display: block; height: 7px; width: var(--w); min-width: 2px; background: var(--accent); }
+.why__none { margin: .7rem 0 0; font-family: var(--body); font-size: .95rem; font-style: italic; }
+
+/* ---------- analytics ---------- */
+.section-title { font-family: var(--display); font-weight: 600; font-size: 1.7rem; letter-spacing: -.01em; margin: 3rem 0 .3rem; }
+.section-title:first-of-type { margin-top: 0; }
+.section-note { color: var(--ink-soft); margin: 0 0 1.5rem; max-width: 40rem; }
+.section-note code { font-family: var(--mono); font-size: .82em; color: var(--accent); }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem; margin: 0 0 2rem; }
+.tile { background: var(--card); border: 1.5px solid var(--ink); padding: .8rem 1rem .9rem; }
+.tile b { display: block; font-family: var(--display); font-weight: 600; font-size: 2.1rem; line-height: 1.1; }
+.tile span { font-family: var(--mono); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+
+.table { width: 100%; border-collapse: collapse; font-size: .95rem; margin-bottom: 2rem; }
+.table caption { text-align: left; font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); padding-bottom: .5rem; }
+.table th, .table td { padding: .45rem .9rem .45rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: middle; }
+.table thead th { font-family: var(--mono); font-size: .66rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); border-bottom: 1.5px solid var(--ink); }
+.table .num { text-align: right; font-family: var(--mono); font-size: .82rem; white-space: nowrap; }
+.table tbody th { font-family: var(--mono); font-size: .82rem; font-weight: 400; white-space: nowrap; }
+.table .best { font-weight: 600; color: var(--accent); }
+.meter { width: 100%; min-width: 5rem; background: var(--paper-deep); }
+.meter--muted span { background: var(--ink-soft); }
+
+.figure { margin: 0 0 2rem; background: #fff; border: 1.5px solid var(--ink); padding: .75rem; }
+.figure img { display: block; width: 100%; height: auto; }
+.figure figcaption { font-family: var(--mono); font-size: .7rem; letter-spacing: .06em; color: var(--ink-soft); padding-top: .6rem; }
+
+.colophon a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.colophon a:hover { color: var(--accent); }

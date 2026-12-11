@@ -36,6 +36,7 @@ class DenseRetriever:
         self.cache_dir = cache_dir
         self.batch_size = batch_size
         self.doc_ids: list[str] = []
+        self._index_of: dict[str, int] | None = None
         self.embeddings = np.zeros((0, 0), dtype=np.float32)
 
     def _cache_path(self, doc_ids: Sequence[str], texts: Sequence[str]) -> Path | None:
@@ -50,6 +51,7 @@ class DenseRetriever:
         if len(doc_ids) != len(texts):
             raise ValueError("doc_ids and texts must have the same length")
         self.doc_ids = list(doc_ids)
+        self._index_of = None
         path = self._cache_path(doc_ids, texts)
         if path is not None and path.exists():
             self.embeddings = np.load(path)
@@ -67,13 +69,23 @@ class DenseRetriever:
             np.save(path, self.embeddings)
         return self
 
-    def search(self, query: str, k: int = 10) -> list[tuple[str, float]]:
-        if not self.doc_ids:
-            return []
+    def _query_scores(self, query: str) -> np.ndarray:
         vector = self.model.encode(
             self.query_prefix + query, normalize_embeddings=True, convert_to_numpy=True
         ).astype(np.float32)
-        scores = self.embeddings @ vector
+        return self.embeddings @ vector
+
+    def similarities(self, query: str, doc_ids: Sequence[str]) -> list[float]:
+        """Cosine similarity between the query and each named document."""
+        if self._index_of is None:
+            self._index_of = {doc_id: index for index, doc_id in enumerate(self.doc_ids)}
+        scores = self._query_scores(query)
+        return [float(scores[self._index_of[doc_id]]) for doc_id in doc_ids]
+
+    def search(self, query: str, k: int = 10) -> list[tuple[str, float]]:
+        if not self.doc_ids:
+            return []
+        scores = self._query_scores(query)
         k = min(k, len(self.doc_ids))
         top = np.argpartition(-scores, k - 1)[:k]
         top = top[np.argsort(-scores[top], kind="stable")]

@@ -60,26 +60,39 @@ def ndcg_at_k(ranked: Sequence[str], qrels: Qrels, k: int) -> float:
     return dcg / idcg if idcg > 0 else 0.0
 
 
-def evaluate(
+METRIC_NAMES = ("nDCG@10", "Recall@100", "MRR@10", "MAP", "P@10")
+
+
+def per_query(
     run: Mapping[str, Sequence[str]],
     qrels: Mapping[str, Qrels],
-) -> dict[str, float]:
-    """Mean metrics over every query that has at least one judgement.
+) -> dict[str, dict[str, float]]:
+    """Every metric for every query that has at least one judgement.
 
     A judged query that is missing from ``run`` scores zero rather than being
     skipped, so a system cannot improve its numbers by returning nothing.
     """
-    query_ids = [qid for qid, judged in qrels.items() if judged]
-    if not query_ids:
-        raise ValueError("no judged queries")
-
-    totals = {"nDCG@10": 0.0, "Recall@100": 0.0, "MRR@10": 0.0, "MAP": 0.0, "P@10": 0.0}
-    for qid in query_ids:
+    scores = {}
+    for qid, judged in qrels.items():
+        if not judged:
+            continue
         ranked = run.get(qid, [])
-        judged = qrels[qid]
-        totals["nDCG@10"] += ndcg_at_k(ranked, judged, 10)
-        totals["Recall@100"] += recall_at_k(ranked, judged, 100)
-        totals["MRR@10"] += reciprocal_rank_at_k(ranked, judged, 10)
-        totals["MAP"] += average_precision(ranked, judged)
-        totals["P@10"] += precision_at_k(ranked, judged, 10)
-    return {name: value / len(query_ids) for name, value in totals.items()}
+        scores[qid] = {
+            "nDCG@10": ndcg_at_k(ranked, judged, 10),
+            "Recall@100": recall_at_k(ranked, judged, 100),
+            "MRR@10": reciprocal_rank_at_k(ranked, judged, 10),
+            "MAP": average_precision(ranked, judged),
+            "P@10": precision_at_k(ranked, judged, 10),
+        }
+    return scores
+
+
+def evaluate(
+    run: Mapping[str, Sequence[str]],
+    qrels: Mapping[str, Qrels],
+) -> dict[str, float]:
+    """Mean of ``per_query`` over the judged queries."""
+    scores = per_query(run, qrels)
+    if not scores:
+        raise ValueError("no judged queries")
+    return {name: sum(q[name] for q in scores.values()) / len(scores) for name in METRIC_NAMES}

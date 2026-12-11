@@ -4,7 +4,7 @@ import threading
 from typing import Protocol
 
 from .bm25 import BM25
-from .datasets import Corpus
+from .datasets import REPO_ROOT, Corpus
 
 PIPELINES = ("bm25", "dense", "hybrid", "hybrid+rerank")
 
@@ -16,7 +16,17 @@ class Retriever(Protocol):
 class PipelineFactory:
     """Builds each pipeline on first request and reuses the index underneath it."""
 
-    def __init__(self, corpus: Corpus, k1: float = 1.5, b: float = 0.75, show_progress: bool = False):
+    def __init__(
+        self,
+        corpus: Corpus,
+        k1: float = 1.5,
+        b: float = 0.75,
+        show_progress: bool = False,
+        name: str | None = None,
+    ):
+        # ``name`` identifies the corpus on disk; with it, cross-encoder scores are cached between runs.
+        self.name = name
+        self._scorer = None
         self.corpus = corpus
         self.k1 = k1
         self.b = b
@@ -51,4 +61,14 @@ class PipelineFactory:
             return HybridRetriever([self.get("bm25"), self.get("dense")])
         from .rerank import Reranker
 
-        return Reranker(self.get("hybrid"), dict(zip(self.corpus.doc_ids, self._texts)))
+        return Reranker(self.get("hybrid"), self.scorer())
+
+    def scorer(self):
+        """The cross-encoder scorer shared by the rerank pipeline and the depth ablation."""
+        from .rerank import CrossEncoderScorer
+
+        with self._lock:
+            if self._scorer is None:
+                cache = REPO_ROOT / ".cache" / "rerank" / f"{self.name}.json" if self.name else None
+                self._scorer = CrossEncoderScorer(dict(zip(self.corpus.doc_ids, self._texts)), cache_path=cache)
+            return self._scorer

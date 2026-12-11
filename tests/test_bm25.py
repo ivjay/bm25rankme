@@ -78,3 +78,16 @@ def test_posting_list_search_agrees_with_brute_force_on_books(query):
     assert got.keys() == expected.keys()
     for doc_id, score in expected.items():
         assert got[doc_id] == pytest.approx(score)
+
+
+def test_explain_parts_sum_to_the_score():
+    bm25 = BM25(analyzer=whitespace).fit(["d1", "d2", "d3"], ["cat cat dog", "dog bird", "cat fish fish"])
+    score = dict(bm25.search("cat dog zebra"))["d1"]
+
+    parts = bm25.explain("cat dog zebra", "d1")
+
+    assert [term for term, _ in parts] == ["cat", "dog"]
+    assert sum(value for _, value in parts) == pytest.approx(score)
+    assert bm25.explain("bird", "d1") == []
+    with pytest.raises(KeyError):
+        bm25.explain("cat", "missing")

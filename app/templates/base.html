@@ -12,7 +12,7 @@
 <body>
     <div class="page">
         {% block content %}{% endblock %}
-        <footer class="colophon">{{ "{:,}".format(corpus_size) }} summaries on file · BM25 written from scratch · bge-small embeddings · reciprocal rank fusion</footer>
+        <footer class="colophon"><a href="{{ url_for('index') }}">Search</a> · <a href="{{ url_for('analytics') }}">Analytics</a> · {{ "{:,}".format(corpus_size) }} summaries on file · BM25 written from scratch · bge-small embeddings · reciprocal rank fusion</footer>
     </div>
 </body>
 </html>

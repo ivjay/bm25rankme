@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Analytics · The Stacks{% endblock %}
+{% block content %}
+<header class="masthead">
+    <p class="eyebrow">Analytics</p>
+    <h1 class="wordmark"><a href="{{ url_for('index') }}">The <em>Stacks</em></a></h1>
+</header>
+
+<h2 class="section-title">Benchmarks</h2>
+<p class="section-note">
+    Each retrieval method on the test queries of two public datasets with human relevance judgements.
+    These are the committed results in <code>results/</code>; the full analysis is in <code>results/ANALYSIS.md</code>.
+</p>
+
+{% for table in tables %}
+    <table class="table">
+        <caption>{{ table.dataset }} · {{ "{:,}".format(table.documents) }} documents · {{ table.queries }} queries</caption>
+        <thead>
+            <tr><th>Pipeline</th><th class="num">nDCG@10</th><th></th><th class="num">Recall@100</th><th class="num">MRR@10</th><th class="num">ms/query</th><th>Latency (log)</th></tr>
+        </thead>
+        <tbody>
+            {% for row in table.results %}
+                <tr>
+                    <th scope="row">{{ row.pipeline }}</th>
+                    <td class="num {% if row.best %}best{% endif %}">{{ "%.4f"|format(row["nDCG@10"]) }}</td>
+                    <td><div class="meter"><span style="--w: {{ row.bar }}%"></span></div></td>
+                    <td class="num">{{ "%.4f"|format(row["Recall@100"]) }}</td>
+                    <td class="num">{{ "%.4f"|format(row["MRR@10"]) }}</td>
+                    <td class="num">{{ "{:,.1f}".format(row.ms_per_query) }}</td>
+                    <td><div class="meter meter--muted"><span style="--w: {{ row.latency_bar }}%"></span></div></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p class="empty">No results yet. Run <code>python scripts/evaluate.py</code>.</p>
+{% endfor %}
+
+{% for name, caption in figures %}
+    <figure class="figure">
+        <img src="{{ url_for('serve_figure', filename=name) }}" alt="{{ caption }}" loading="lazy">
+        <figcaption>{{ caption }}</figcaption>
+    </figure>
+{% endfor %}
+
+<h2 class="section-title">Searches in this demo</h2>
+<p class="section-note">Logged to a file on this machine only. Nothing is sent anywhere.</p>
+
+{% if summary.total %}
+    <div class="tiles">
+        <div class="tile"><b>{{ "{:,}".format(summary.total) }}</b><span>searches</span></div>
+        <div class="tile"><b>{{ "{:,}".format(summary.distinct_queries) }}</b><span>distinct queries</span></div>
+        <div class="tile"><b>{{ "%.0f"|format(summary.empty_share * 100) }}%</b><span>returned nothing</span></div>
+    </div>
+
+    <table class="table">
+        <caption>By retrieval method</caption>
+        <thead><tr><th>Method</th><th class="num">Searches</th><th></th><th class="num">Median ms</th><th class="num">95th percentile ms</th></tr></thead>
+        <tbody>
+            {% for m in summary.modes %}
+                <tr>
+                    <th scope="row">{{ m.mode }}</th>
+                    <td class="num">{{ m.searches }}</td>
+                    <td><div class="meter"><span style="--w: {{ m.bar }}%"></span></div></td>
+                    <td class="num">{{ "{:,.0f}".format(m.median_ms) }}</td>
+                    <td class="num">{{ "{:,.0f}".format(m.p95_ms) }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <table class="table">
+        <caption>Most searched</caption>
+        <thead><tr><th>Query</th><th class="num">Searches</th><th></th></tr></thead>
+        <tbody>
+            {% for query, count in summary.top_queries %}
+                <tr>
+                    <td><a href="{{ url_for('search', q=query, mode='hybrid') }}" style="color: inherit">{{ query }}</a></td>
+                    <td class="num">{{ count }}</td>
+                    <td><div class="meter"><span style="--w: {{ (100 * count / most)|round|int }}%"></span></div></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if summary.empty_queries %}
+        <table class="table">
+            <caption>Searches that returned nothing</caption>
+            <thead><tr><th>Query</th><th class="num">Times</th></tr></thead>
+            <tbody>
+                {% for query, count in summary.empty_queries %}
+                    <tr><td>{{ query }}</td><td class="num">{{ count }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+    <table class="table">
+        <caption>Most recent</caption>
+        <thead><tr><th>Query</th><th>Method</th><th>First result</th><th class="num">Results</th><th class="num">ms</th></tr></thead>
+        <tbody>
+            {% for entry in summary.recent %}
+                <tr>
+                    <td>{{ entry.query }}</td>
+                    <th scope="row">{{ entry.mode }}</th>
+                    <td>{{ entry.top or "—" }}</td>
+                    <td class="num">{{ entry.results }}</td>
+                    <td class="num">{{ "{:,.0f}".format(entry.ms) }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p class="empty">No searches yet. <a href="{{ url_for('index') }}" style="color: inherit">Run one</a> and it will show up here.</p>
+{% endif %}
+{% endblock %}

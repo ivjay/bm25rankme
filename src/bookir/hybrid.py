@@ -5,18 +5,25 @@ from collections.abc import Sequence
 
 
 def reciprocal_rank_fusion(
-    rankings: Sequence[Sequence[str]], k: int = 60
+    rankings: Sequence[Sequence[str]],
+    k: int = 60,
+    weights: Sequence[float] | None = None,
 ) -> list[tuple[str, float]]:
-    """score(d) = sum over lists of 1 / (k + rank of d in that list), rank starting at 1.
+    """score(d) = sum over lists of weight / (k + rank of d in that list), rank starting at 1.
 
     Only ranks are used, so lists whose scores live on different scales
     (BM25 scores and cosine similarities) can be combined without normalising.
+    ``weights`` defaults to 1 for every list.
     """
+    if weights is None:
+        weights = [1.0] * len(rankings)
+    if len(weights) != len(rankings):
+        raise ValueError("one weight per ranking")
     scores: dict[str, float] = defaultdict(float)
     first_seen: dict[str, int] = {}
-    for ranking in rankings:
+    for ranking, weight in zip(rankings, weights):
         for rank, doc_id in enumerate(ranking, start=1):
-            scores[doc_id] += 1 / (k + rank)
+            scores[doc_id] += weight / (k + rank)
             first_seen.setdefault(doc_id, len(first_seen))
     return sorted(scores.items(), key=lambda item: (-item[1], first_seen[item[0]]))
 

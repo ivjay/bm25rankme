@@ -1,0 +1,789 @@
+{
+ "dataset": "nfcorpus",
+ "rrf_k": [
+  {
+   "k": 1,
+   "nDCG@10": 0.36408284764558535
+  },
+  {
+   "k": 10,
+   "nDCG@10": 0.369056275703343
+  },
+  {
+   "k": 30,
+   "nDCG@10": 0.36523870205682735
+  },
+  {
+   "k": 60,
+   "nDCG@10": 0.3637360797897601
+  },
+  {
+   "k": 100,
+   "nDCG@10": 0.3636610062016573
+  },
+  {
+   "k": 300,
+   "nDCG@10": 0.36258896313688993
+  }
+ ],
+ "bm25_weight": [
+  {
+   "weight": 0.0,
+   "nDCG@10": 0.3437873174499322
+  },
+  {
+   "weight": 0.1,
+   "nDCG@10": 0.3527874651694969
+  },
+  {
+   "weight": 0.2,
+   "nDCG@10": 0.357126500547837
+  },
+  {
+   "weight": 0.3,
+   "nDCG@10": 0.35865637697204955
+  },
+  {
+   "weight": 0.4,
+   "nDCG@10": 0.3590074203832646
+  },
+  {
+   "weight": 0.5,
+   "nDCG@10": 0.3637360797897601
+  },
+  {
+   "weight": 0.6,
+   "nDCG@10": 0.3631327330670145
+  },
+  {
+   "weight": 0.7,
+   "nDCG@10": 0.3606688841326508
+  },
+  {
+   "weight": 0.8,
+   "nDCG@10": 0.3554930045060306
+  },
+  {
+   "weight": 0.9,
+   "nDCG@10": 0.3486614882499484
+  },
+  {
+   "weight": 1.0,
+   "nDCG@10": 0.33875526707583914
+  }
+ ],
+ "rerank_depth": [
+  {
+   "depth": 0,
+   "nDCG@10": 0.3637360797897601
+  },
+  {
+   "depth": 5,
+   "nDCG@10": 0.36327919270315684
+  },
+  {
+   "depth": 10,
+   "nDCG@10": 0.36378937666822264
+  },
+  {
+   "depth": 20,
+   "nDCG@10": 0.36172344757835084
+  },
+  {
+   "depth": 30,
+   "nDCG@10": 0.359253670426495
+  },
+  {
+   "depth": 50,
+   "nDCG@10": 0.35755793099448474
+  }
+ ],
+ "by_query_length": [
+  {
+   "bucket": "short (up to 5 terms)",
+   "queries": 307,
+   "bm25": 0.329624423020355,
+   "dense": 0.3427529362544231,
+   "hybrid": 0.36349690819521085,
+   "hybrid+rerank": 0.358207948621811
+  },
+  {
+   "bucket": "medium (6-10)",
+   "queries": 16,
+   "bm25": 0.33545141835355297,
+   "dense": 0.36363450663876323,
+   "hybrid": 0.36832518476017395,
+   "hybrid+rerank": 0.3450857177701622
+  },
+  {
+   "bucket": "long (11+)",
+   "queries": 0,
+   "bm25": null,
+   "dense": null,
+   "hybrid": null,
+   "hybrid+rerank": null
+  }
+ ],
+ "by_term_overlap": [
+  {
+   "bucket": "under half",
+   "queries": 73,
+   "bm25": 0.021791356441625106,
+   "dense": 0.0616921222239661,
+   "hybrid": 0.05200600986644452,
+   "hybrid+rerank": 0.04161301318781495
+  },
+  {
+   "bucket": "half to most",
+   "queries": 73,
+   "bm25": 0.21588705990294185,
+   "dense": 0.2781203599736671,
+   "hybrid": 0.26731479234556854,
+   "hybrid+rerank": 0.2899483530024515
+  },
+  {
+   "bucket": "every term",
+   "queries": 177,
+   "bm25": 0.5040191873884319,
+   "dense": 0.4872146459655416,
+   "hybrid": 0.532069690455455,
+   "hybrid+rerank": 0.5157470733295431
+  }
+ ],
+ "missed_by_all": [
+  {
+   "query": "Breast Cancer and Diet",
+   "term_overlap": 1.0,
+   "relevant": [
+    "Phytochemicals for breast cancer prevention by targeting aromatase.",
+    "Hormonal growth promoting agents in food producing animals."
+   ],
+   "retrieved_first": "Diet and breast cancer: understanding risks and benefits."
+  },
+  {
+   "query": "Didn't another study show carnitine was good for the heart?",
+   "term_overlap": 0.17,
+   "relevant": [
+    "Egg yolk consumption and carotid plaque.",
+    "Tolerable upper intake levels for trans fat, saturated fat, and cholesterol."
+   ],
+   "retrieved_first": "Intestinal microbiota metabolism of L-carnitine, a nutrient in red meat, promotes atherosclerosis"
+  },
+  {
+   "query": "What about pepper plus turmeric in V8 juice?",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Habitual dietary sodium intake is inversely associated with coronary flow reserve in middle-aged male twins",
+    "Influence of piperine on the pharmacokinetics of curcumin in animals and human volunteers."
+   ],
+   "retrieved_first": "Plant-derived health: the effects of turmeric and curcuminoids."
+  },
+  {
+   "query": "How can you believe in any scientific study?",
+   "term_overlap": 0.33,
+   "relevant": [
+    "Cannabis and the lung.",
+    "CANNABIS USE AND RISK OF LUNG CANCER: A CASE-CONTROL STUDY"
+   ],
+   "retrieved_first": "Aromatherapy facts and fictions: a scientific analysis of olfactory effects on mood, physiology and behavior."
+  },
+  {
+   "query": "accidents",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Growth Hormone Receptor Deficiency is Associated With a Major Reduction in Pro-aging Signaling, Cancer and Diabetes in Humans"
+   ],
+   "retrieved_first": "Short- and long-term morbidity and mortality in the population exposed to dioxin after the \"Seveso accident\"."
+  },
+  {
+   "query": "Alli",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Effect of a Daily Supplement of Soy Protein on Body Composition and Insulin Secretion in Postmenopausal Women"
+   ],
+   "retrieved_first": "Coffee and its consumption: benefits and risks."
+  },
+  {
+   "query": "amnesia",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Domoic acid and human exposure risks: a review.",
+    "Amnesic shellfish poison."
+   ],
+   "retrieved_first": "Hydration and cognitive performance."
+  },
+  {
+   "query": "Arkansas",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Development and validation of an algorithm to establish a total antioxidant capacity database of the US diet."
+   ],
+   "retrieved_first": "PCDD and PCDF contamination in catfish feed from Arkansas, USA."
+  },
+  {
+   "query": "bagels",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Poppy seed foods and opiate drug testing--where are we today?",
+    "Morphine levels in urine subsequent to poppy seed consumption."
+   ],
+   "retrieved_first": "Examination of the antiglycemic properties of vinegar in healthy adults."
+  },
+  {
+   "query": "bioavailability",
+   "term_overlap": 1.0,
+   "relevant": [
+    "Gastro-intestinal availability of aluminium from tea.",
+    "Neurotoxic effects of aluminium among foundry workers and Alzheimer's disease."
+   ],
+   "retrieved_first": "Aluminum bioavailability from basic sodium aluminum phosphate, an approved food additive emulsifying agent, incorporated in cheese"
+  },
+  {
+   "query": "BRCA genes",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Influence of frequent and long-term bean consumption on colonic function and fermentation.",
+    "The DietCompLyf study: a prospective cohort study of breast cancer survival and phytoestrogen consumption."
+   ],
+   "retrieved_first": "CpG Island Tumor Suppressor Promoter Methylation in Non-BRCA-Associated Early Mammary Carcinogenesis"
+  },
+  {
+   "query": "Bush administration",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Bean consumption is associated with greater nutrient intake, reduced systolic blood pressure, lower body weight, and a smaller waist circumference ...",
+    "Determination of bisphenol a and bisphenol B residues in canned peeled tomatoes by reversed-phase liquid chromatography."
+   ],
+   "retrieved_first": "Why the Bush administration and the global sugar industry are determined to demolish the 2004 WHO global strategy on diet, physical activity and he..."
+  },
+  {
+   "query": "canker sores",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Humoral immunity to cow's milk proteins and gliadin within the etiology of recurrent aphthous ulcers?"
+   ],
+   "retrieved_first": "Acute inflammation: the underlying mechanism in delayed onset muscle soreness?"
+  },
+  {
+   "query": "chanterelle mushrooms",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Phytochemicals for breast cancer prevention by targeting aromatase."
+   ],
+   "retrieved_first": "Vitamin D and sterol composition of 10 types of mushrooms from retail suppliers in the United States."
+  },
+  {
+   "query": "Czechoslovakia",
+   "term_overlap": 0.0,
+   "relevant": [
+    "High concentrations of polybrominated diphenylethers (PBDEs) in breast adipose tissue of California women.",
+    "The effect of meat consumption on body odor attractiveness."
+   ],
+   "retrieved_first": "Dietary and clastogenic factors in children who immigrated to Israel from regions contaminated by the Chernobyl accident."
+  },
+  {
+   "query": "deafness",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Cytotoxic response of breast cancer cell lines, MCF 7 and T 47 D to triphala and its modification by antioxidants.",
+    "Heavy metal content of ayurvedic herbal medicine products."
+   ],
+   "retrieved_first": "Cretinism revisited."
+  },
+  {
+   "query": "dietary scoring",
+   "term_overlap": 0.5,
+   "relevant": [
+    "Proposal for a dietary \"phytochemical index\"."
+   ],
+   "retrieved_first": "Mediterranean diet and health status: an updated meta-analysis and a proposal for a literature-based adherence score."
+  },
+  {
+   "query": "Dr. Dean Ornish",
+   "term_overlap": 0.33,
+   "relevant": [
+    "Facing the facelessness of public health: what's the public got to do with it?",
+    "Gut flora metabolism of phosphatidylcholine promotes cardiovascular disease"
+   ],
+   "retrieved_first": "Molecular mimicry between HLA-DR alleles associated with rheumatoid arthritis and Proteus mirabilis as the Aetiological basis for autoimmunity."
+  },
+  {
+   "query": "Dr. Walter Willett",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Coconut oil predicts a beneficial lipid profile in pre-menopausal women in the Philippines",
+    "Effects of dietary coconut oil on the biochemical and anthropometric profiles of women presenting abdominal obesity."
+   ],
+   "retrieved_first": "Lowered methionine ingestion as responsible for the decrease in rodent mitochondrial oxidative stress in protein and dietary restriction possible i..."
+  },
+  {
+   "query": "eggnog",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Toxicology of nutmeg abuse.",
+    "Artemisia dracunculus L. (tarragon): a critical review of its traditional use, chemical composition, pharmacology, and safety."
+   ],
+   "retrieved_first": "A 12-wk egg intervention increases serum zeaxanthin and macular pigment optical density in women."
+  },
+  {
+   "query": "energy drinks",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Intestinal microbiota metabolism of L-carnitine, a nutrient in red meat, promotes atherosclerosis",
+    "Gut flora metabolism of phosphatidylcholine promotes cardiovascular disease"
+   ],
+   "retrieved_first": "Detrimental effects of energy drink consumption on platelet and endothelial function."
+  },
+  {
+   "query": "fava beans",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Beneficial effects of L-arginine on reducing obesity: potential mechanisms and important implications for human health."
+   ],
+   "retrieved_first": "Bean consumption is associated with greater nutrient intake, reduced systolic blood pressure, lower body weight, and a smaller waist circumference ..."
+  },
+  {
+   "query": "Fosamax",
+   "term_overlap": 0.0,
+   "relevant": [
+    "The role of phytic acid in legumes: antinutrient or beneficial function?",
+    "Inositol Hexakisphosphate Inhibits Osteoclastogenesis on RAW 264.7 Cells and Human Primary Osteoclasts"
+   ],
+   "retrieved_first": "Measurement of Human Brown Adipose Tissue Volume and Activity Using Anatomical MRI and Functional MRI"
+  },
+  {
+   "query": "genetic manipulation",
+   "term_overlap": 0.5,
+   "relevant": [
+    "Exposure to exogenous estrogen through intake of commercial milk produced from pregnant cows.",
+    "Comparison of sex hormonal and metabolic profiles between omnivores and vegetarians in pre- and post-menopausal women."
+   ],
+   "retrieved_first": "Balancing life-style and genomics research for disease prevention."
+  },
+  {
+   "query": "halibut",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Polybrominated diphenyl ethers in U.S. Meat and poultry from two statistically designed surveys showing trends and levels from 2002 to 2008.",
+    "Flame retardants in the serum of pet dogs and in their food."
+   ],
+   "retrieved_first": "Dietary and clastogenic factors in children who immigrated to Israel from regions contaminated by the Chernobyl accident."
+  },
+  {
+   "query": "hearing",
+   "term_overlap": 0.0,
+   "relevant": [
+    "An evaluation of mercury concentrations in three brands of canned tuna."
+   ],
+   "retrieved_first": "Bowel movement: the sixth vital sign."
+  },
+  {
+   "query": "hernia",
+   "term_overlap": 0.0,
+   "relevant": [
+    "The Etiological Significance of Related Diseases",
+    "Western diseases and their emergence related to diet."
+   ],
+   "retrieved_first": "Prevalence of diverticular disease, hiatus hernia, and pelvic phleboliths in black and white Americans."
+  },
+  {
+   "query": "Iowa Women\u2019s Health Study",
+   "term_overlap": 0.75,
+   "relevant": [
+    "Multivitamin-multimineral supplementation and mortality: a meta-analysis of randomized controlled trials.",
+    "Multivitamins in the Prevention of Cardiovascular Disease in Men: The Physicians' Health Study II Randomized Controlled Trial"
+   ],
+   "retrieved_first": "Adherence to the WCRF/AICR guidelines for cancer prevention is associated with lower mortality among older female cancer survivors"
+  },
+  {
+   "query": "lard",
+   "term_overlap": 0.0,
+   "relevant": [
+    "p-Nonyl-phenol: an estrogenic xenobiotic released from \"modified\" polystyrene.",
+    "Do fast foods cause asthma, rhinoconjunctivitis and eczema? Global findings from the International Study of Asthma and Allergies in Childhood (ISAA..."
+   ],
+   "retrieved_first": "In vitro binding capacities of three dietary fibers and their mixture for four toxic elements, cholesterol, and bile acid."
+  },
+  {
+   "query": "leeks",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Jam processing and storage effects on blueberry polyphenolics and antioxidant capacity."
+   ],
+   "retrieved_first": "Intakes of Garlic and Dried Fruits Are Associated with Lower Risk of Spontaneous Preterm Delivery"
+  },
+  {
+   "query": "Lindane",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Simulated impact of a fish based shift in the population n--3 fatty acids intake on exposure to dioxins and dioxin-like compounds.",
+    "Brominated flame retardants in US food."
+   ],
+   "retrieved_first": "Organochlorine pesticide air-water exchange and bioconcentration in krill in the Ross Sea."
+  },
+  {
+   "query": "lyme disease",
+   "term_overlap": 0.5,
+   "relevant": [
+    "Delayed Anaphylaxis to Red Meat in Patients with IgE Specific for Galactose alpha-1,3-Galactose (alpha-gal)",
+    "Distribution of Gal alpha 1----3Gal beta 1----4GlcNAc residues on secreted mammalian glycoproteins (thyroglobulin, fibrinogen, and immunoglobulin G..."
+   ],
+   "retrieved_first": "STARI, or Masters disease: Lone Star tick-vectored Lyme-like illness."
+  },
+  {
+   "query": "mesquite",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Comparison of the cytotoxic and mutagenic potential of liquid smoke food flavourings, cigarette smoke condensate and wood smoke condensate.",
+    "Mutagenicity testing in the Salmonella typhimurium assay of phenolic compounds and phenolic fractions obtained from smokehouse smoke condensates."
+   ],
+   "retrieved_first": "Seaweed prevents breast cancer?"
+  },
+  {
+   "query": "Mevacor",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Effects of kiwifruit consumption on serum lipid profiles and antioxidative status in hyperlipidemic subjects.",
+    "The effect of strawberries in a cholesterol-lowering dietary portfolio."
+   ],
+   "retrieved_first": "The aryl hydrocarbon receptor and its xenobiotic ligands: a fundamental trigger for cardiovascular diseases."
+  },
+  {
+   "query": "National Academy of Sciences",
+   "term_overlap": 0.33,
+   "relevant": [
+    "Trans Fat Consumption and Aggression",
+    "A prospective study of intake of trans-fatty acids from ruminant fat, partially hydrogenated vegetable oils, and marine oils and mortality from CVD."
+   ],
+   "retrieved_first": "Nutrition Education in U.S. Medical Schools: Latest Update of a National Survey"
+  },
+  {
+   "query": "Native Americans",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Western diseases and their emergence related to diet.",
+    "The Etiological Significance of Related Diseases"
+   ],
+   "retrieved_first": "Is there a legacy of the U.S. Public Health Syphilis Study at Tuskegee in HIV/AIDS-related beliefs among heterosexual African-Americans and Latinos?"
+  },
+  {
+   "query": "okra",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Steam cooking significantly improves in vitro bile acid binding of collard greens, kale, mustard greens, broccoli, green bell pepper, and cabbage."
+   ],
+   "retrieved_first": "Amla (Emblica officinalis Gaertn), a wonder berry in the treatment and prevention of cancer."
+  },
+  {
+   "query": "oxen meat",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Vegetarian diets and public health: biomarker and redox connections.",
+    "The total antioxidant content of more than 3100 foods, beverages, spices, herbs and supplements used worldwide"
+   ],
+   "retrieved_first": "Carrageenans and their use in meat products."
+  },
+  {
+   "query": "Peoria",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Natural products as sources of new drugs over the last 25 years.",
+    "Marked variability of monacolin levels in commercial red yeast rice products: buyer beware!"
+   ],
+   "retrieved_first": "Gastroenterology in ancient Egypt."
+  },
+  {
+   "query": "plant-based diet",
+   "term_overlap": 1.0,
+   "relevant": [
+    "The spermicidal potency of Coca-Cola and Pepsi-Cola.",
+    "Dietary fat and semen quality among men attending a fertility clinic"
+   ],
+   "retrieved_first": "Plant foods and plant-based diets: protective against childhood obesity?"
+  },
+  {
+   "query": "poisonous plants",
+   "term_overlap": 0.5,
+   "relevant": [
+    "CANNABIS USE AND RISK OF LUNG CANCER: A CASE-CONTROL STUDY",
+    "Antioxidant, antimutagenic, and antitumor effects of pine needles (Pinus densiflora)."
+   ],
+   "retrieved_first": "Ciguatera and scombroid fish poisoning in the United States."
+  },
+  {
+   "query": "polypropylene plastic",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Bean consumption is associated with greater nutrient intake, reduced systolic blood pressure, lower body weight, and a smaller waist circumference ...",
+    "Determination of bisphenol a and bisphenol B residues in canned peeled tomatoes by reversed-phase liquid chromatography."
+   ],
+   "retrieved_first": "p-Nonyl-phenol: an estrogenic xenobiotic released from \"modified\" polystyrene."
+  },
+  {
+   "query": "pumpkin",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Soy protein may alleviate osteoarthritis symptoms.",
+    "Bioavailability of herbs and spices in humans as determined by ex vivo inflammatory suppression and DNA strand breaks."
+   ],
+   "retrieved_first": "Phytosterol composition of nuts and seeds commonly consumed in the United States."
+  },
+  {
+   "query": "red tea",
+   "term_overlap": 0.5,
+   "relevant": [
+    "Herbal infusions as a source of calcium, magnesium, iron, zinc and copper in human nutrition.",
+    "The influence of Aspalathus linearis (Rooibos) and dihydrochalcones on adrenal steroidogenesis: quantification of steroid intermediates and end pro..."
+   ],
+   "retrieved_first": "Impact of tea drinking on iron status in the UK: a review."
+  },
+  {
+   "query": "soil health",
+   "term_overlap": 0.0,
+   "relevant": [
+    "From the Cover: The extremely slow and variable activity of dihydrofolate reductase in human liver and its implications for high folic acid intake"
+   ],
+   "retrieved_first": "Fruit and Soil Quality of Organic and Conventional Strawberry Agroecosystems"
+  },
+  {
+   "query": "Splenda",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Crohn's Disease-Associated Adherent-Invasive Escherichia coli Adhesion Is Enhanced by Exposure to the Ubiquitous Dietary Polysaccharide Maltodextrin",
+    "Changes in expression and distribution of claudin 2, 5 and 8 lead to discontinuous tight junctions and barrier dysfunction in active Crohn's disease"
+   ],
+   "retrieved_first": "Anisakiasis, an underestimated infection: effect on intestinal permeability of Anisakis simplex-sensitized patients."
+  },
+  {
+   "query": "subsidies",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Prevalence of physical activity and obesity in US counties, 2001\u20132011: a road map for action"
+   ],
+   "retrieved_first": "Food prices and blood cholesterol."
+  },
+  {
+   "query": "taro",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Globalization, diet, and health: an example from Tonga.",
+    "PASSCLAIM--gut health and immunity."
+   ],
+   "retrieved_first": "Processed tart cherry products--comparative phytochemical content, in vitro antioxidant capacity and in vitro anti-inflammatory activity."
+  },
+  {
+   "query": "Tufts",
+   "term_overlap": 0.0,
+   "relevant": [
+    "The Ethiopian Field Epidemiology and Laboratory Training Program: strengthening public health systems and building human resource capacity.",
+    "Can lifestyle changes reverse coronary heart disease? The Lifestyle Heart Trial."
+   ],
+   "retrieved_first": "Pubertal Assessment Method and Baseline Characteristics in a Mixed Longitudinal Study of Girls"
+  },
+  {
+   "query": "uterine health",
+   "term_overlap": 0.5,
+   "relevant": [
+    "Nonsteroidal anti-inflammatory drugs for primary dysmenorrhoea.",
+    "Surgical interruption of pelvic nerve pathways in dysmenorrhea: a systematic review of effectiveness."
+   ],
+   "retrieved_first": "Combined Impact of Health Behaviours and Mortality in Men and Women: The EPIC-Norfolk Prospective Population Study"
+  },
+  {
+   "query": "veal",
+   "term_overlap": 0.0,
+   "relevant": [
+    "An overview of livestock-associated MRSA in agriculture.",
+    "Detection and quantification of methicillin-resistant Staphylococcus aureus (MRSA) clones in retail meat products."
+   ],
+   "retrieved_first": "Methicillin-resistant Staphylococcus aureus (MRSA) in food production animals."
+  },
+  {
+   "query": "veggie chicken",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Relationship of dietary protein and soy isoflavones to serum IGF-1 and IGF binding proteins in the Prostate Cancer Lifestyle Trial.",
+    "Dietary soy and fats in relation to serum insulin-like growth factor-1 and insulin-like growth factor-binding protein-3 levels in premenopausal Jap..."
+   ],
+   "retrieved_first": "The autopsy of chicken nuggets reads \"chicken little\"."
+  },
+  {
+   "query": "vitamin K",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Effective Heat Inactivation of Mycobacterium avium subsp. paratuberculosis in Raw Milk Contaminated with Naturally Infected Feces",
+    "Microbial and sensory changes throughout the ripening of Prato cheese made from milk with different levels of somatic cells."
+   ],
+   "retrieved_first": "Safety considerations and potential interactions of vitamins: should vitamins be considered drugs?"
+  },
+  {
+   "query": "weight gain",
+   "term_overlap": 0.5,
+   "relevant": [
+    "Flaxseed supplementation improved insulin resistance in obese glucose intolerant people: a randomized crossover design",
+    "An open-label study on the effect of flax seed powder (Linum usitatissimum) supplementation in the management of diabetes mellitus."
+   ],
+   "retrieved_first": "Increased food energy supply is more than sufficient to explain the US epidemic of obesity."
+  },
+  {
+   "query": "whiting",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Reduction of faecal coliform, coliform and heterotrophic plate count bacteria in the household kitchen and bathroom by disinfection with hypochlori...",
+    "Microbiological quality of sushi from sushi bars and retailers."
+   ],
+   "retrieved_first": "Dietary intake of Agaricus bisporus white button mushroom accelerates salivary immunoglobulin A secretion in healthy volunteers."
+  },
+  {
+   "query": "Yale",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Facing the facelessness of public health: what's the public got to do with it?",
+    "Egg yolk consumption and carotid plaque."
+   ],
+   "retrieved_first": "Pubertal Assessment Method and Baseline Characteristics in a Mixed Longitudinal Study of Girls"
+  },
+  {
+   "query": "Zoloft",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Association between physical activity and mental disorders among adults in the United States.",
+    "Effects of exercise training on older patients with major depression."
+   ],
+   "retrieved_first": "Monoaminergic neurotransmission: the history of the discovery of antidepressants from 1950s until today."
+  },
+  {
+   "query": "More Than an Apple a Day: Combating Common Diseases",
+   "term_overlap": 0.4,
+   "relevant": [
+    "Characterization of bacteria, clostridia and Bacteroides in faeces of vegetarians using qPCR and PCR-DGGE fingerprinting.",
+    "Endocrine-disrupting chemicals and obesity development in humans: a review."
+   ],
+   "retrieved_first": "Intake of whole apples or clear apple juice has contrasting effects on plasma lipids in healthy volunteers."
+  },
+  {
+   "query": "Preventing Strokes with Diet",
+   "term_overlap": 1.0,
+   "relevant": [
+    "Potassium intake, stroke, and cardiovascular disease a meta-analysis of prospective studies.",
+    "A pilot study of potassium supplementation in the treatment of hypokalemic patients with rheumatoid arthritis: a randomized, double-blinded, placeb..."
+   ],
+   "retrieved_first": "Primary prevention of stroke by healthy lifestyle"
+  },
+  {
+   "query": "Benefits of Fenugreek Seeds",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Cinnamon intake lowers fasting blood glucose: meta-analysis.",
+    "Effects of a low-fat, high-fiber diet and exercise program on breast cancer risk factors in vivo and tumor cell growth and apoptosis in vitro."
+   ],
+   "retrieved_first": "Glucoraphanin and 4-hydroxyglucobrassicin contents in seeds of 59 cultivars of broccoli, raab, kohlrabi, radish, cauliflower, brussels sprouts, kal..."
+  },
+  {
+   "query": "More Antibiotics In White Meat or Dark Meat?",
+   "term_overlap": 0.5,
+   "relevant": [
+    "Concentrations of antibiotic residues vary between different edible muscle tissues in poultry.",
+    "Microbiological evaluation of commercial probiotic products available in the USA in 2009."
+   ],
+   "retrieved_first": "Meat intake and mortality: a prospective study of over half a million people"
+  },
+  {
+   "query": "The Answer to the Pritikin Puzzle",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Vegan proteins may reduce risk of cancer, obesity, and cardiovascular disease by promoting increased glucagon activity.",
+    "Effect of diet and exercise on serum insulin, IGF-I, and IGFBP-1 levels and growth of LNCaP cells in vitro (United States)."
+   ],
+   "retrieved_first": "At the crossroad of lifespan, calorie restriction, chromatin and disease: meeting on sirtuins."
+  },
+  {
+   "query": "Boosting Good Bacteria in the Colon Without Probiotics",
+   "term_overlap": 0.67,
+   "relevant": [
+    "Propionate. Anti-obesity and satiety enhancing factor?",
+    "Butyrate and other short-chain fatty acids as modulators of immunity: what relevance for health?"
+   ],
+   "retrieved_first": "Novel probiotic candidates for humans isolated from raw fruits and vegetables."
+  },
+  {
+   "query": "Human Neurotransmitters in Plants",
+   "term_overlap": 0.67,
+   "relevant": [
+    "Natural products as sources of new drugs over the last 25 years.",
+    "Marked variability of monacolin levels in commercial red yeast rice products: buyer beware!"
+   ],
+   "retrieved_first": "HPLC analysis of serotonin, tryptamine, tyramine, and the hydroxycinnamic acid amides of serotonin and tyramine in food vegetables."
+  },
+  {
+   "query": "Unsafe at Any Feed",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Public knowledge and beliefs about diarrheal disease.",
+    "Ranking the disease burden of 14 pathogens in food sources in the United States using attribution data from outbreak investigations and expert elic..."
+   ],
+   "retrieved_first": "Consumer knowledge of foodborne microbial hazards and food-handling practices."
+  },
+  {
+   "query": "Sometimes the Enzyme Myth Is True",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Bioavailability and kinetics of sulforaphane in humans after consumption of cooked versus raw broccoli."
+   ],
+   "retrieved_first": "Myths, Presumptions, and Facts about Obesity"
+  },
+  {
+   "query": "Better Than Goji Berries",
+   "term_overlap": 0.33,
+   "relevant": [
+    "Habitual intake of flavonoid subclasses and incident hypertension in adults",
+    "Reversal of fatigue during prolonged exercise by carbohydrate infusion or ingestion."
+   ],
+   "retrieved_first": "Goji berry effects on macular characteristics and plasma antioxidant levels."
+  },
+  {
+   "query": "Dietary Guidelines: From Dairies to Berries",
+   "term_overlap": 0.25,
+   "relevant": [
+    "Influencing public nutrition for non-communicable disease prevention: from community intervention to national programme--experiences from Finland."
+   ],
+   "retrieved_first": "Dietary intake of berries and flavonoids in relation to cognitive decline"
+  },
+  {
+   "query": "Is Dragon Fruit Good For You?",
+   "term_overlap": 0.33,
+   "relevant": [
+    "Crohn's Disease-Associated Adherent-Invasive Escherichia coli Adhesion Is Enhanced by Exposure to the Ubiquitous Dietary Polysaccharide Maltodextrin",
+    "Changes in expression and distribution of claudin 2, 5 and 8 lead to discontinuous tight junctions and barrier dysfunction in active Crohn's disease"
+   ],
+   "retrieved_first": "Effect of fruit restriction on glycemic control in patients with type 2 diabetes \u2013 a randomized trial"
+  },
+  {
+   "query": "Overdosing on Greens",
+   "term_overlap": 0.0,
+   "relevant": [
+    "Christmas gingerbread (Lebkuchen) and Christmas cheer--review of the potential role of mood elevating amphetamine-like compounds formed in vivo and...",
+    "You AhR what you eat: linking diet and immunity."
+   ],
+   "retrieved_first": "Green tea consumption and mortality among Japanese elderly people: the prospective Shizuoka elderly cohort."
+  },
+  {
+   "query": "Saturated Fat & Cancer Progression",
+   "term_overlap": 1.0,
+   "relevant": [
+    "Vegetarian Dietary Patterns and Mortality in Adventist Health Study 2",
+    "Effect of the vegetarian diet on non-communicable diseases."
+   ],
+   "retrieved_first": "Post-diagnosis dietary factors and survival after invasive breast cancer"
+  },
+  {
+   "query": "Healthiest Airplane Beverage",
+   "term_overlap": 0.33,
+   "relevant": [
+    "Longitudinal changes of manganese-dependent superoxide dismutase and other indexes of manganese and iron status in women.",
+    "Dietary manganese intake and type of lipid do not affect clinical or neuropsychological measures in healthy young women."
+   ],
+   "retrieved_first": "A new proposed guidance system for beverage consumption in the United States."
+  }
+ ]
+}
